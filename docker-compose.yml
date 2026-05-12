@@ -1,0 +1,17 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: pokemon_mysql
+    restart: always
+    environment:
+      MYSQL_DATABASE: pokemon_lab
+      MYSQL_USER: pokemon_user
+      MYSQL_PASSWORD: pokemon_pass
+      MYSQL_ROOT_PASSWORD: root_pass
+    ports:
+      - "3307:3306"
+    volumes:
+      - pokemon_mysql_data:/var/lib/mysql
+
+volumes:
+  pokemon_mysql_data:
